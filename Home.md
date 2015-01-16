@@ -22,10 +22,9 @@ x, y : String
 * foo : func = (x : int) -> uint 
 
 # Loops
-* YACBL allows for both of the following for loops
-for (x := 0; x < n; x++)
-for (lego in legos)
-while (true)
+* for (x := 0; x < n; x++)
+* for (lego in legos)
+* while (true)
 
 # Objects
     Student : Obj {
