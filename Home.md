@@ -28,20 +28,20 @@ for (lego in legos)
 while (true)
 
 # Objects
-Student : Obj {
-    read-only id : String
-    public age : uint
-    public name : String where {
-        return !name.equals("")
-    }
-    private middleName : String
+    Student : Obj {
+        read-only id : String
+        public age : uint
+        public name : String where {
+            return !name.equals("")
+        }
+        private middleName : String
 
-    private something : func = (other : String) -> void {
-  
-    }
+        private something : func = (other : String) -> void {
+      
+        }
+    
+        public somethingElse : func = (other : String) -> void {
+        
+        }
 
-    public somethingElse : func = (other : String) -> void {
-  
     }
-
-}
