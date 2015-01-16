@@ -12,6 +12,7 @@ x : int
 x := 5
 x : int = 5
 x : String 
+x, y : String
 
 # Functions
 * Are first class objects
@@ -21,6 +22,26 @@ x : String
 * foo : func = (x : int) -> uint 
 
 # Loops
-
+* YACBL allows for both of the following for loops
+for (x := 0; x < n; x++)
+for (lego in legos)
+while (true)
 
 # Objects
+Student : Obj {
+    read-only id : String
+    public age : uint
+    public name : String where {
+        return !name.equals("")
+    }
+    private middleName : String
+
+    private something : func = (other : String) -> void {
+  
+    }
+
+    public somethingElse : func = (other : String) -> void {
+  
+    }
+
+}
