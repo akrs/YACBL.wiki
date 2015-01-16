@@ -8,12 +8,13 @@ Welcome to the YACBL wiki!
 * tuples
 
 # Variable Declaration and Assignment 
+```
 x : int
 x := 5
 x : int = 5
 x : String 
 x, y : String
-
+```
 # Functions
 * Are first class objects
 * Do not have properties
