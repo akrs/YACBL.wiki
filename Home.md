@@ -6,6 +6,7 @@ Welcome to the YACBL wiki!
 * uint
 * float
 * tuples
+* func
 
 # Variable Declaration and Assignment 
 ```
@@ -16,9 +17,13 @@ x : String
 x, y : String
 ```
 # Functions
-* Are first class objects
+* Are first class variables
 * Do not have properties
-* foo : func = () -> void
+* The declaration looks like:
+```
+function_name : func = (in1 : in1_type, in2 : in2_type) -> out1_type, out2_type
+```
+* foo : func = () -> void // a function that takes in nothing and returns nothing.
 * foo : func = (x : int) is logically equivalent to foo : func = (x : int) -> void (but the latter is best practice)
 * foo : func = (x : int) -> uint 
 
@@ -28,12 +33,23 @@ x, y : String
 * while (true)
 
 # Objects
+* Objects must be declared in advance of use, like in Java
+* Properties are declared like normal variables, prepended by an access level.
+* Access levels are:
+ * public: can be read and set from anywhere
+ * private: can be read and set only by methods of the object
+ * read-only: can only be set by methods of the object, can be read from anywhere.
+* Public properties can optionally be followed by a where statement.
+ * This can either be a single statement, like in the example below, or a 'mini-function'
+ * If either the mini-function or the statement returns or evaluates to false, an exception will be raised, and the property will not be set. If it returns/evaluates to true, the property will be set.
+ * This allows for property access and setting without having to code getters and setters (ideally)
+ * the mini function can only access properties of the object
+
     Student : Obj {
         read-only id : String
         public age : uint
-        public name : String where {
-            return !name.equals("")
-        }
+        public name : String where !name.equals("")
+
         private middleName : String
 
         private something : func = (other : String) -> void {
