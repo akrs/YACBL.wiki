@@ -41,6 +41,8 @@ function_name : func = (in1 : in1_type, in2 : in2_type) -> out1_type, out2_type
  * read-only: can only be set by methods of the object, can be read from anywhere.
 * Public properties can optionally be followed by a where statement.
  * This can either be a single statement, like in the example below, or a 'mini-function'
+ * This statement or mini-function will be evaluated whenever the property is set from outside the object.
+  * NB: This will not be run if an internal method sets the property
  * If either the mini-function or the statement returns or evaluates to false, an exception will be raised, and the property will not be set. If it returns/evaluates to true, the property will be set.
  * This allows for property access and setting without having to code getters and setters (ideally)
  * the mini function can only access properties of the object
