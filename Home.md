@@ -44,20 +44,21 @@ function_name : func = (in1 : in1_type, in2 : in2_type) -> out1_type, out2_type
  * If either the mini-function or the statement returns or evaluates to false, an exception will be raised, and the property will not be set. If it returns/evaluates to true, the property will be set.
  * This allows for property access and setting without having to code getters and setters (ideally)
  * the mini function can only access properties of the object
+```
+Student : Obj {
+    read-only id : String
+    public age : uint
+    public name : String where !name.equals("")
 
-    Student : Obj {
-        read-only id : String
-        public age : uint
-        public name : String where !name.equals("")
+    private middleName : String
 
-        private middleName : String
-
-        private something : func = (other : String) -> void {
-      
-        }
-    
-        public somethingElse : func = (other : String) -> void {
-        
-        }
-
+    private something : func = (other : String) -> void {
+        // Code here
     }
+    
+    public somethingElse : func = (other : String) -> void {
+        // Code here
+    }
+
+}
+```
