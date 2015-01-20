@@ -20,11 +20,11 @@ x, y : String // x and y both are Strings
 * Are first class variables (a primitive type actually)
 * The declaration looks like:
 ```
-function_name : func = (in1 : in1_type, in2 : in2_type) -> out1_type, out2_type
+function_name : func (in1 : in1_type, in2 : in2_type) -> out1_type, out2_type =
 ```
-* foo : func = () -> void // a function that takes in nothing and returns nothing.
-* foo : func = (x : int) is logically equivalent to foo : func = (x : int) -> void (but the latter is best practice)
-* foo : func = (x : int) -> uint 
+* foo : func () -> void // a function that takes in nothing and returns nothing.
+* foo : func (x : int) -> void (but the latter is best practice)
+* foo : func (x : int) -> uint 
 
 # Loops
 * for (x := 0; x < n; x++)
@@ -53,11 +53,11 @@ Student : Obj {
 
     private middleName : String
 
-    private something : func = (other : String) -> void {
+    private something : func (other : String) -> void = {
         // Code here
     }
     
-    public somethingElse : func = (other : String) -> void {
+    public somethingElse : func (other : String) -> void = {
         // Code here
     }
 
@@ -66,10 +66,23 @@ Student : Obj {
 
 ## TBD:
 ---
-* Should we allow infered types for functions, i.e. 
+Inheritance, interfaces:
+Ideas:
 ```
-add_two := (x : int) -> int {
-    return x + 2
+Iterable : Interface {    // This defines the interface Iterable
+    final public type
+    next : func () -> type
+    remove : func () -> void
+    has_next : func () -> bool
+}
+
+Linked_List : Iterable {  // This defines the class Linked_list that implements iterable
+    // Code here
+    Iter : Iterator {
+        Iter : func (l : Linked_List) -> Iter {
+            // Code here
+        }
+    }
+    // Code here
 }
 ```
-* Inheritance, interfaces
