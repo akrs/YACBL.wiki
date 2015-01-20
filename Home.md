@@ -11,14 +11,13 @@ Welcome to the YACBL wiki!
 # Variable Declaration and Assignment 
 ```
 x : int
-x := 5
+x := 5        // Inferred type of int
 x : int = 5
 x : String 
-x, y : String
+x, y : String // x and y both are Strings
 ```
 # Functions
-* Are first class variables
-* Do not have properties
+* Are first class variables (a primitive type actually)
 * The declaration looks like:
 ```
 function_name : func = (in1 : in1_type, in2 : in2_type) -> out1_type, out2_type
@@ -29,7 +28,7 @@ function_name : func = (in1 : in1_type, in2 : in2_type) -> out1_type, out2_type
 
 # Loops
 * for (x := 0; x < n; x++)
-* for (lego in legos)
+* for (lego in legos) // Note, collection should implement iterable for this to work.
 * while (true)
 
 # Objects
@@ -38,7 +37,7 @@ function_name : func = (in1 : in1_type, in2 : in2_type) -> out1_type, out2_type
 * Access levels are:
  * public: can be read and set from anywhere
  * private: can be read and set only by methods of the object
- * read-only: can only be set by methods of the object, can be read from anywhere.
+ * read-only: can only be set by methods of the object, can be read from anywhere. // Maybe should be protected? AA
 * Public properties can optionally be followed by a where statement.
  * This can either be a single statement, like in the example below, or a 'mini-function'
  * This statement or mini-function will be evaluated whenever the property is set from outside the object.
@@ -64,3 +63,13 @@ Student : Obj {
 
 }
 ```
+
+## TBD:
+---
+* Should we allow infered types for functions, i.e. 
+```
+add_two := (x : int) -> int {
+    return x + 2
+}
+```
+* Inheritance, interfaces
