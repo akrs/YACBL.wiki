@@ -5,16 +5,16 @@ Welcome to the YACBL wiki!
 * int
 * uint
 * float
-* tuples
+* tuple
 * func
 
 # Variable Declaration and Assignment 
 ```
 x : int
-x := 5        // Inferred type of int
-x : int = 5
-x : String 
-x, y : String // x and y both are Strings
+y := 5        // Inferred type of int
+z : int = 5
+a : String 
+b, c : String // a and b both are Strings
 ```
 # Functions
 * Are first class variables (a primitive type actually)
