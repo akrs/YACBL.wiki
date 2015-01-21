@@ -37,7 +37,7 @@ function_name : func (in1 : in1_type, in2 : in2_type) -> out1_type, out2_type =
 * Access levels are:
  * public: can be read and set from anywhere
  * private: can be read and set only by methods of the object
- * read-only: can only be set by methods of the object, can be read from anywhere. // Maybe should be protected? AA
+ * protected: can only be set by methods of the object, can be read from anywhere
 * Public properties can optionally be followed by a where statement.
  * This can either be a single statement, like in the example below, or a 'mini-function'
  * This statement or mini-function will be evaluated whenever the property is set from outside the object.
@@ -51,13 +51,13 @@ Student : Obj {
     public age : uint
     public name : String where !name.equals("")
 
-    private middleName : String
+    private middle_name : String
 
     private something : func (other : String) -> void = {
         // Code here
     }
     
-    public somethingElse : func (other : String) -> void = {
+    public something_else : func (other : String) -> void = {
         // Code here
     }
 
@@ -78,7 +78,7 @@ Iterable : Interface {    // This defines the interface Iterable
 
 Linked_List : Iterable {  // This defines the class Linked_list that implements iterable
     // Code here
-    Iter : Iterator {
+    Iter : Iterator {     // This defines Linked_List.Iter that implements Iterator
         Iter : func (l : Linked_List) -> Iter {
             // Code here
         }
