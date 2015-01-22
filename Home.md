@@ -64,10 +64,9 @@ Student : Obj {
 }
 ```
 
-## TBD:
+## Inheritance, interfaces:
 ---
-Inheritance, interfaces:
-Ideas:
+Examples:
 ```
 Iterable : Interface {    // This defines the interface Iterable
     final public type
@@ -86,3 +85,4 @@ Linked_List : Iterable {  // This defines the class Linked_list that implements 
     // Code here
 }
 ```
+See the animals.yac example in the sample_code directory.
