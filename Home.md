@@ -27,6 +27,8 @@ function_name : func (in1 : in1_type, in2 : in2_type) -> out1_type, out2_type =
 * foo : func (x : int) -> uint 
 
 # Loops
+* for (x in 1...100)
+* for (x in 0..<100)
 * for (x := 0; x < n; x++)
 * for (lego in legos) // Note, collection should implement iterable for this to work.
 * while (true)
