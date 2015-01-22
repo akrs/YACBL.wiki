@@ -10,7 +10,7 @@ Welcome to the YACBL wiki!
 
 # Variable Declaration and Assignment 
 ```
-x : int
+x : int       // will be null
 y := 5        // Inferred type of int
 z : int = 5
 a : String 
@@ -23,12 +23,19 @@ b, c : String // a and b both are Strings
 function_name : func (in1 : in1_type, in2 : in2_type) -> out1_type, out2_type =
 ```
 * foo : func () -> void // a function that takes in nothing and returns nothing.
-* foo : func (x : int) -> void (but the latter is best practice)
+* foo : func (x : int) -> void
 * foo : func (x : int) -> uint 
+
+# IF
+```
+if (x || y) {
+    // code here
+}
+```
 
 # Loops
 * for (x in 1...100)
-* for (x in 0..<100)
+* for (x in 0..<y)
 * for (x := 0; x < n; x++)
 * for (lego in legos) // Note, collection should implement iterable for this to work.
 * while (true)
